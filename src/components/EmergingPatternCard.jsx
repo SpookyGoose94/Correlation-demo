@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { TrendingUp, AlertTriangle, ArrowUp, Activity } from 'lucide-react';
 import { Card, CardContent } from './ui/card';
 import { Badge } from './ui/badge';
@@ -21,10 +22,18 @@ const severityColors = {
 };
 
 export default function EmergingPatternCard({ pattern }) {
+  const navigate = useNavigate();
   const Icon = patternTypeIcons[pattern.type];
 
+  const handleClick = () => {
+    navigate(`/emerging-patterns/${pattern.id}`);
+  };
+
   return (
-    <Card className="hover:border-border-hover transition-colors cursor-pointer h-full">
+    <Card
+      className="hover:border-border-hover transition-colors cursor-pointer h-full"
+      onClick={handleClick}
+    >
       <CardContent className="p-5">
         {/* Header */}
         <div className="flex items-start justify-between mb-3">

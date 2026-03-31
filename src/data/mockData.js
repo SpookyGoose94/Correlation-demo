@@ -1428,6 +1428,120 @@ export const getActivityDetail = (activityId) => {
   return activityDetails[activityId] || null;
 };
 
+// Emerging Pattern Details (Zone 2 - What's New or Changing)
+export const emergingPatternDetails = {
+  'emerging-1': {
+    ...emergingPatterns[0],
+    confidence: 92,
+    businessContext: 'A new correlation pattern has emerged linking deployment events specifically to checkout service failures. This represents a new failure mode not previously detected. The pattern strengthened from 5 correlated issues to 42 in just 7 days, suggesting a systemic problem introduced recently—likely through code changes or infrastructure updates affecting the deployment-to-checkout interaction.',
+    estimatedImpact: [
+      { label: 'Correlated Issues', value: '42' },
+      { label: 'Mean Time to Detect', value: '-60%' },
+      { label: 'Projected Weekly Growth', value: '+180%' },
+      { label: 'Revenue at Risk', value: '$120K/week' },
+    ],
+    associatedClusters: ['cluster-1', 'cluster-2'],
+    emergenceTimeline: [
+      { date: daysAgo(7), value: 5 },
+      { date: daysAgo(6), value: 8 },
+      { date: daysAgo(5), value: 12 },
+      { date: daysAgo(4), value: 18 },
+      { date: daysAgo(3), value: 24 },
+      { date: daysAgo(2), value: 32 },
+      { date: daysAgo(1), value: 38 },
+      { date: new Date(), value: 42 },
+    ],
+    detectionEvents: [
+      { time: hoursAgo(2), event: 'Pattern emergence threshold exceeded (+740% from baseline)', severity: 'critical' },
+      { time: hoursAgo(6), event: 'Correlation strengthening detected (32 → 42 issues)', severity: 'high' },
+      { time: hoursAgo(18), event: 'New pattern classification confirmed', severity: 'high' },
+      { time: daysAgo(2), event: 'Initial correlation pattern detected (18 issues)', severity: 'medium' },
+      { time: daysAgo(5), event: 'Baseline deviation alert triggered', severity: 'info' },
+    ],
+    recommendedActions: [
+      { priority: 'immediate', description: 'Review recent deployment changes to checkout-service and payment-api (last 7 days)' },
+      { priority: 'immediate', description: 'Establish correlation rule to auto-detect this pattern going forward' },
+      { priority: 'short-term', description: 'Implement pre-deployment integration tests between deployment events and checkout flows' },
+      { priority: 'long-term', description: 'Analyze deployment process for gaps in staging environment coverage' },
+    ],
+  },
+  'emerging-2': {
+    ...emergingPatterns[1],
+    confidence: 87,
+    businessContext: 'The latency correlation pattern has expanded its coverage from 40% to 68% of all correlated issues week-over-week. This isn\'t more latency issues—it\'s that latency has become a more dominant explanatory signal. More issue types now share latency as a common factor, suggesting latency may be a leading indicator or root cause rather than a symptom. This could indicate infrastructure degradation or capacity constraints.',
+    estimatedImpact: [
+      { label: 'Coverage Increase', value: '+28%' },
+      { label: 'Issues Now Correlated', value: '240' },
+      { label: 'Services Affected', value: '4' },
+      { label: 'Potential Capacity Issue', value: 'Yes' },
+    ],
+    associatedClusters: ['cluster-1', 'cluster-3'],
+    emergenceTimeline: [
+      { date: daysAgo(7), value: 40 },
+      { date: daysAgo(6), value: 43 },
+      { date: daysAgo(5), value: 48 },
+      { date: daysAgo(4), value: 52 },
+      { date: daysAgo(3), value: 57 },
+      { date: daysAgo(2), value: 61 },
+      { date: daysAgo(1), value: 65 },
+      { date: new Date(), value: 68 },
+    ],
+    detectionEvents: [
+      { time: hoursAgo(6), event: 'Coverage reached 68% (+28% WoW)', severity: 'medium' },
+      { time: hoursAgo(24), event: 'Latency became dominant pattern (surpassed errors)', severity: 'high' },
+      { time: daysAgo(2), event: 'Coverage increase trend confirmed', severity: 'info' },
+      { time: daysAgo(4), event: 'Coverage exceeded 50% threshold', severity: 'medium' },
+      { time: daysAgo(6), event: 'Coverage increase trend detected', severity: 'info' },
+    ],
+    recommendedActions: [
+      { priority: 'immediate', description: 'Investigate infrastructure capacity metrics (CPU, memory, network) for trends' },
+      { priority: 'short-term', description: 'Review database query performance and connection pool sizing' },
+      { priority: 'short-term', description: 'Check for recent traffic increases or usage pattern changes' },
+      { priority: 'long-term', description: 'Implement predictive capacity planning based on latency pattern trends' },
+    ],
+  },
+  'emerging-3': {
+    ...emergingPatterns[2],
+    confidence: 89,
+    businessContext: 'The dominant correlation signal has shifted from error rates (last week) to latency (this week). This represents a fundamental change in the system\'s failure mode. Previously, issues manifested as hard failures (errors); now they manifest as performance degradation (latency). This often indicates a shift from code defects to capacity or infrastructure problems. The root cause layer has changed.',
+    estimatedImpact: [
+      { label: 'Signal Shift Type', value: 'Errors → Latency' },
+      { label: 'Affected Patterns', value: '3' },
+      { label: 'Detection Lag Impact', value: '+25%' },
+      { label: 'MTTD Change', value: '+12 min' },
+    ],
+    associatedClusters: ['cluster-1', 'cluster-2', 'cluster-3'],
+    emergenceTimeline: [
+      { date: daysAgo(7), value: 25 }, // Latency was only 25% of dominant signals
+      { date: daysAgo(6), value: 32 },
+      { date: daysAgo(5), value: 38 },
+      { date: daysAgo(4), value: 45 },
+      { date: daysAgo(3), value: 52 },
+      { date: daysAgo(2), value: 60 },
+      { date: daysAgo(1), value: 66 },
+      { date: new Date(), value: 72 }, // Latency now 72% of dominant signals (vs errors at 28%)
+    ],
+    detectionEvents: [
+      { time: hoursAgo(12), event: 'Dominant signal shift confirmed: Latency now primary (72% vs 28% errors)', severity: 'high' },
+      { time: hoursAgo(36), event: 'Latency signals surpassed error signals for first time', severity: 'medium' },
+      { time: daysAgo(3), event: 'Latency signal increase trend detected', severity: 'info' },
+      { time: daysAgo(5), event: 'Error signal decrease trend detected', severity: 'info' },
+      { time: daysAgo(7), event: 'Baseline captured: Errors dominant at 68%', severity: 'info' },
+    ],
+    recommendedActions: [
+      { priority: 'immediate', description: 'Shift monitoring focus from error rate thresholds to latency thresholds' },
+      { priority: 'immediate', description: 'Review alerting rules—may need to prioritize latency over error-based alerts' },
+      { priority: 'short-term', description: 'Investigate what changed last week that reduced errors but increased latency' },
+      { priority: 'long-term', description: 'Update runbooks to treat latency as primary signal for this service group' },
+    ],
+  },
+};
+
+// Helper to get emerging pattern detail by ID
+export const getEmergingPatternDetail = (patternId) => {
+  return emergingPatternDetails[patternId] || null;
+};
+
 // Insights data - context-aware actionable intelligence
 export const insights = {
   // Dashboard-level insight - Overall health and trends

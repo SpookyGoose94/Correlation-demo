@@ -7,6 +7,7 @@ import Rules from './pages/Rules';
 import RuleCreate from './pages/RuleCreate';
 import ClusterDetail from './pages/ClusterDetail';
 import ImpactDetail from './pages/ImpactDetail';
+import EmergingPatternDetail from './pages/EmergingPatternDetail';
 import ActivityDetail from './pages/ActivityDetail';
 import DataSources from './pages/DataSources';
 
@@ -22,6 +23,7 @@ function App() {
           <Route path="/rules/create" element={<RuleCreate />} />
           <Route path="/clusters/:id" element={<ClusterDetail />} />
           <Route path="/dimensions/:id" element={<ImpactDetail />} />
+          <Route path="/emerging-patterns/:id" element={<EmergingPatternDetail />} />
           <Route path="/activity/:id" element={<ActivityDetail />} />
           <Route path="/data-sources" element={<DataSources />} />
         </Routes>

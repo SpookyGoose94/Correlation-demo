@@ -7,8 +7,72 @@ This is a **demo/prototype application** built to pitch New Relic's vision of re
 **Status**: ✅ Complete and functional (with recent updates - see below)
 **Location**: `/Users/dpulikken/alert-correlation-demo/`
 **Dev Server**: Running at `http://localhost:5174/` (port may vary)
+**GitHub Repository**: https://github.com/SpookyGoose94/Correlation-demo.git
+**Deployment**: Deployed to Vercel (connect GitHub repo for automatic deployments)
 
-## Recent Updates (Mar 9, 2026 - Session 11)
+## Recent Updates (Mar 31, 2026 - Session 13)
+
+**Major Features Added:**
+
+### 1. Emerging Pattern Drill-Down Pages ✨
+Implemented dedicated detail pages for Zone 2 emerging patterns with baseline comparison focus.
+
+**EmergingPatternDetail Page** (`/emerging-patterns/:id`) (NEW):
+- **Prominent Baseline Comparison Card**: Shows before/after metrics with visual change indicators
+  - Previous period value (7-day baseline)
+  - Current period value (last 24 hours)
+  - Change magnitude with severity-coded styling
+  - Threshold indicator (±20% meaningful change)
+- **Pattern Emergence Timeline**: Area chart showing pattern evolution vs baseline over 7 days
+- **Key Metrics Grid**: Confidence, impacted services, correlated clusters, pattern stability
+- **Business Context & Impact**: Detailed explanation of what the pattern means and estimated impact
+- **Recommended Actions**: Priority-coded actions (immediate, short-term, long-term)
+- **Correlated Clusters**: Clickable list of impact clusters affected by this pattern
+- **Detection Events Timeline**: Chronological history of pattern detection milestones
+- **Impacted Services**: Badge list of all affected services
+
+**Key Differences from Zone 1 Pattern Detail**:
+- **Zone 1 (ImpactDetail)**: Shows WHY issues are correlated (explanatory dimensions, dominance)
+- **Zone 2 (EmergingPatternDetail)**: Shows WHAT CHANGED (baseline comparison, temporal evolution)
+
+**Pattern Types Supported**:
+1. **New Pattern**: New correlation pattern emerged (e.g., deployment → checkout correlation)
+2. **Coverage Increase**: Existing pattern coverage expanded significantly (e.g., latency 40% → 68%)
+3. **Signal Shift**: Dominant signal changed (e.g., errors → latency as primary indicator)
+
+**Mock Data Added**:
+- `emergingPatternDetails` object with comprehensive data for all 3 emerging patterns
+- Each pattern includes:
+  - Business context explanation
+  - Estimated impact metrics (4 key metrics)
+  - Associated cluster IDs
+  - Emergence timeline (8 data points over 7 days)
+  - Detection events (5 chronological milestones)
+  - Recommended actions (4 priority-coded actions)
+- Helper function: `getEmergingPatternDetail(patternId)`
+
+**Files Created**:
+- `src/pages/EmergingPatternDetail.jsx` (NEW) - Zone 2 emerging pattern drill-down
+
+**Files Modified**:
+- `src/components/EmergingPatternCard.jsx` - Made clickable, added navigation on click
+- `src/App.jsx` - Added `/emerging-patterns/:id` route
+- `src/data/mockData.js` - Added emergingPatternDetails object and getEmergingPatternDetail() helper
+
+**Navigation Flow**:
+Dashboard → Click Emerging Pattern Card → EmergingPatternDetail → Click Cluster → ClusterDetail
+
+**Key Design Principles Applied**:
+- **Baseline comparison is central**: Shows before/after prominently to emphasize change
+- **Temporal storytelling**: Timeline shows pattern evolution from detection to current state
+- **Change significance**: Threshold indicators explain why change qualified as meaningful
+- **Actionable guidance**: Priority-coded recommendations for immediate/short/long-term actions
+- **Context first**: Business explanation before technical details
+- **Cross-linking**: Easy navigation to related clusters and services
+
+---
+
+## Previous Updates (Mar 9, 2026 - Session 11)
 
 **Major Features Added:**
 
@@ -717,15 +781,15 @@ A sense-making layer that shows insight first, earns trust, and progressively en
 
 ## Architecture & Design Decisions
 
-### Information Architecture (8 Routes + 2 Modal Views)
+### Information Architecture (9 Routes + 2 Modal Views)
 
 1. **Homepage/Dashboard** (`/`)
    - **Team Selector**: Dropdown at top to switch between teams (Platform, Payments, Checkout, Infrastructure)
-   - **Section 1 - Patterns That Matter**: 4 explanatory dimension cards showing dominant signals
-   - **Section 2 - Where to Act**: 2-column grid of 4 impact clusters with blast radius, confidence, persistence
+   - **Section 1 - Patterns That Matter**: 4 explanatory dimension cards showing dominant signals (Zone 1)
+   - **Section 2 - Where to Act**: 2-column grid of 4 impact clusters with blast radius, confidence, persistence (Zone 3)
    - **Section 3 - Correlation Health & Trust** (Combined):
-     - **Subsection 3a - What's New or Changing**: 3 emerging pattern cards with baseline comparison
-     - **Subsection 3b - System Performance**: Health metrics panel (noise reduction, coverage, manual edits, rule accuracy)
+     - **Subsection 3a - What's New or Changing**: 3 emerging pattern cards with baseline comparison (Zone 2)
+     - **Subsection 3b - System Performance**: Health metrics panel (noise reduction, coverage, manual edits, rule accuracy) (Zone 4)
    - **Recent Activity**: Moved to bottom as reference section
    - **Right panel**: Top affected services and quick stats
    - Purpose: Insight-first correlation dashboard with team-centric scope
@@ -736,7 +800,7 @@ A sense-making layer that shows insight first, earns trust, and progressively en
    - Click any row to navigate to detail page
    - Purpose: Detailed inspection and trust-building
 
-3. **Correlation Detail Page** (`/correlations/:id`) ✨ NEW
+3. **Correlation Detail Page** (`/correlations/:id`)
    - Header with severity, confidence, back navigation
    - Correlation summary card
    - **Impact Topology** section showing service dependency map with:
@@ -749,14 +813,14 @@ A sense-making layer that shows insight first, earns trust, and progressively en
    - Related cluster quick-link
    - Purpose: Visualize how issues propagate through service dependencies
 
-5. **Rules Page** (`/rules`)
+4. **Rules Page** (`/rules`)
    - List of active correlation rules with clickable cards
    - Enable/disable toggles (user control)
    - Performance metrics (accuracy, match count)
    - Click rule card → Opens detail modal (90vw side-sliding)
    - Purpose: Show users HOW correlation works and give them control
 
-6. **Rule Detail Modal** (Modal, not route) ✨ NEW
+5. **Rule Detail Modal** (Modal, not route)
    - Side-sliding modal (90vw width)
    - Performance metrics (matches, accuracy, noise reduction, resolution time)
    - Impact summary with confidence scores
@@ -766,7 +830,7 @@ A sense-making layer that shows insight first, earns trust, and progressively en
    - Edit button opens RuleCreate in nested modal (85vw)
    - Purpose: Inspect rule configuration and track changes over time
 
-7. **Cluster Detail Page** (`/clusters/:id`)
+6. **Cluster Detail Page** (`/clusters/:id`)
    - Header with severity, status, confidence
    - Key metrics: issues, alerts, services, confidence %
    - Unified timeline (visual chronological view of all events)
@@ -777,7 +841,7 @@ A sense-making layer that shows insight first, earns trust, and progressively en
    - User actions panel
    - Purpose: Deep dive into a specific impact cluster
 
-8. **Pattern Detail Page** (`/patterns/:id`)
+7. **Pattern Detail Page (Zone 1)** (`/dimensions/:id`)
    - Header with pattern type, severity
    - Actionable insight panel (expandable, shows root cause + actions)
    - Key metrics: count, coverage %, affected services, WoW change
@@ -786,7 +850,21 @@ A sense-making layer that shows insight first, earns trust, and progressively en
    - Associated impact clusters (clickable)
    - Detection history timeline
    - Affected services list
-   - Purpose: Understand pattern evolution and related clusters
+   - Purpose: Understand explanatory dimension patterns and related clusters
+   - **Note**: Shows WHY issues are correlated (dominance, coverage)
+
+8. **Emerging Pattern Detail Page (Zone 2)** (`/emerging-patterns/:id`) ✨ NEW
+   - Header with pattern type, severity, change magnitude badge
+   - **Prominent Baseline Comparison**: Before/after metrics with visual change indicator
+   - Key metrics: confidence, impacted services, correlated clusters, stability trend
+   - Pattern Emergence Timeline: Area chart showing evolution vs baseline over 7 days
+   - Business Context & Impact Assessment with estimated impact metrics
+   - Recommended Actions: Priority-coded (immediate, short-term, long-term)
+   - Correlated Clusters list (clickable to drill into clusters)
+   - Detection Events timeline showing pattern detection milestones
+   - Impacted Services badge list
+   - Purpose: Understand WHAT CHANGED and temporal pattern evolution
+   - **Note**: Shows baseline comparison, change significance, emergence story
 
 9. **Activity Detail Page** (`/activity/:id`)
    - Header with status, severity, type badges
@@ -1004,17 +1082,21 @@ Custom colors defined in `tailwind.config.js` under `theme.extend.colors`.
 Dark mode is set as default (class-based).
 
 ### Router Setup
-React Router configured in `App.jsx` with 8 routes:
+React Router configured in `App.jsx` with 9 routes:
 - `/` - Dashboard (Home)
 - `/correlations` - Correlations list
 - `/correlations/:id` - Correlation detail with topology map
 - `/rules` - Rules management (opens detail modals)
 - `/rules/create` - Rule creation wizard
 - `/clusters/:id` - Cluster detail
-- `/patterns/:id` - Pattern detail
+- `/dimensions/:id` - Pattern detail (Zone 1 - Explanatory Dimensions)
+- `/emerging-patterns/:id` - Emerging pattern detail (Zone 2 - What's New or Changing) ✨ NEW
 - `/activity/:id` - Activity detail
 
-**Note**: Rule detail view is modal-based (not a route), triggered by clicking rule cards on `/rules` page
+**Notes**:
+- Rule detail view is modal-based (not a route), triggered by clicking rule cards on `/rules` page
+- Zone 1 patterns (`/dimensions/:id`) focus on WHY issues are correlated (dominance, coverage)
+- Zone 2 patterns (`/emerging-patterns/:id`) focus on WHAT CHANGED (baseline comparison, temporal evolution)
 
 ### Charts
 - **TrendChart.jsx**: Area charts with gradient fills, used in PatternCard and ClusterCard (60px height)
@@ -1099,11 +1181,29 @@ React Router configured in `App.jsx` with 8 routes:
 
 ## Running the Application
 
+**Local Development:**
 ```bash
 cd alert-correlation-demo
 npm install              # If not done already
 npm run dev             # Start dev server at http://localhost:5173/
 ```
+
+**Production Deployment (Vercel):**
+
+1. **GitHub Repository**: https://github.com/SpookyGoose94/Correlation-demo.git
+2. **Deployment Steps**:
+   - Go to https://vercel.com/
+   - Click "Add New..." → "Project"
+   - Connect your GitHub account if needed
+   - Select `SpookyGoose94/Correlation-demo` repository
+   - Configure build settings:
+     - Framework Preset: **Vite**
+     - Build Command: `npm run build`
+     - Output Directory: `dist`
+     - Install Command: `npm install`
+   - Click "Deploy"
+3. **Live URL**: Your app will be deployed at `https://correlation-demo.vercel.app` (or similar)
+4. **Automatic Deployments**: Every push to `main` branch will trigger a new deployment
 
 ## Design Principles Applied
 
@@ -1613,6 +1713,82 @@ Changed Distribution Breakdown section to use donut charts for better data visua
 - Health metrics build trust: noise reduction, coverage, human effort, rule performance
 - Blast radius + confidence + persistence = complete cluster context
 - Drill-down pages already implemented all PRD requirements from previous sessions
+
+### Session 12 - GitHub Migration & Vercel Deployment Setup
+**Date**: March 12, 2026
+**Changes Made**:
+- **Migrated repository from GHE to GitHub:**
+  - Previous location: https://source.datanerd.us/dpulikken/Correlation-nation.git
+  - New location: https://github.com/SpookyGoose94/Correlation-demo.git
+  - Changed git remote origin to point to GitHub
+  - Successfully pushed all code to GitHub main branch
+- **Prepared for Vercel deployment:**
+  - GitHub repository now public and accessible to Vercel
+  - Documented Vercel deployment configuration (Vite framework, npm build, dist output)
+  - Set up automatic deployments on push to main branch
+- **Updated documentation:**
+  - Added GitHub repo URL to project overview
+  - Added production deployment section with Vercel instructions
+  - Documented build configuration for future reference
+**Git Commands Used**:
+```bash
+git remote set-url origin https://github.com/SpookyGoose94/Correlation-demo.git
+git push -u origin main
+```
+**Key Learning**:
+- Vercel requires GitHub (not GHE) for seamless integration
+- Migration was straightforward: change remote URL and push
+- Vite projects deploy cleanly to Vercel with default settings (build command: `npm run build`, output: `dist`)
+- Automatic deployments simplify demo iteration workflow
+
+### Session 13 - Emerging Pattern Drill-Down Pages (Zone 2)
+**Date**: March 31, 2026
+**Changes Made**:
+- **Created EmergingPatternDetail page** for Zone 2 drill-downs (`/emerging-patterns/:id`)
+  - Prominent baseline comparison card showing before/after with visual indicators
+  - Pattern emergence timeline chart (area chart vs baseline over 7 days)
+  - Key metrics grid: confidence, impacted services, correlated clusters, stability
+  - Business context & impact assessment section
+  - Priority-coded recommended actions (immediate/short-term/long-term)
+  - Correlated clusters list (clickable to drill into clusters)
+  - Detection events timeline with chronological milestones
+  - Impacted services badge list
+- **Made EmergingPatternCard clickable** with navigation to detail page
+- **Added comprehensive mock data** for all 3 emerging patterns:
+  - emergingPatternDetails object with full data for emerging-1, emerging-2, emerging-3
+  - Each includes: business context, estimated impact (4 metrics), associated clusters, emergence timeline (8 points), detection events (5 milestones), recommended actions (4 priority-coded)
+  - Added getEmergingPatternDetail() helper function
+- **Added route** to App.jsx: `/emerging-patterns/:id`
+- **Updated documentation** in CLAUDE.md:
+  - Added Session 13 entry at top of Recent Updates
+  - Updated Information Architecture section (8 routes → 9 routes)
+  - Added Zone 2 pattern detail description with key differences from Zone 1
+  - Updated Router Setup section with new route
+
+**Files Created**:
+- `src/pages/EmergingPatternDetail.jsx` (NEW) - Complete Zone 2 drill-down page
+
+**Files Modified**:
+- `src/components/EmergingPatternCard.jsx` - Added navigation on click
+- `src/App.jsx` - Added /emerging-patterns/:id route
+- `src/data/mockData.js` - Added emergingPatternDetails object and helper function
+- `CLAUDE.md` - Updated with Session 13 documentation
+
+**Key Design Decisions**:
+- **Baseline comparison is central**: Shows before/after prominently to emphasize change
+- **Temporal storytelling**: Timeline shows pattern evolution from detection to current state
+- **Change significance**: Threshold indicators explain why change qualified as meaningful (±20%)
+- **Distinct from Zone 1**: Zone 1 shows WHY (dominance, coverage), Zone 2 shows WHAT CHANGED (baseline comparison, temporal evolution)
+- **Actionable guidance**: Priority-coded recommendations for immediate/short/long-term actions
+- **Context first**: Business explanation before technical details
+- **Cross-linking**: Easy navigation to related clusters and services
+
+**Key Learning**:
+- Zone 2 patterns require different visualization focus than Zone 1 (temporal evolution vs dominance)
+- Baseline comparison cards are most effective when showing side-by-side before/after with visual change indicator
+- Change magnitude alone isn't enough—must show why it's meaningful (threshold exceeded)
+- Business context critical for emerging patterns—users need to understand "what this means" not just "what changed"
+- Priority-coded actions (🔴🟡🟢) provide clear guidance on urgency and timeline
 
 ---
 
